@@ -45,9 +45,9 @@ const aligned = () => run(seedCampaign(), "bia", { type: "approve" });
 const funded = () => run(aligned(), "clara", { type: "fund" });
 const wrapped = () => {
   let c = funded();
-  for (const actor of ["naya", "rafa", "bia"])
+  for (const actor of ["marina", "rafa", "bia"])
     c = run(c, actor, { type: "checkIn" });
-  return run(c, "naya", { type: "completeSession" });
+  return run(c, "marina", { type: "completeSession" });
 };
 
 test("collaborators see only their own commercial terms, even when another role is producer", () => {
@@ -55,8 +55,8 @@ test("collaborators see only their own commercial terms, even when another role 
   assert.equal(canSeePersonalTerms(c, "bia", "bia"), true);
   assert.equal(canSeePersonalTerms(c, "bia", "rafa"), false);
   assert.equal(canSeePersonalTerms(c, "clara", "rafa"), false);
-  assert.equal(canSeePersonalTerms(c, "naya", "rafa"), true);
-  const expanded = run(c, "naya", {
+  assert.equal(canSeePersonalTerms(c, "marina", "rafa"), true);
+  const expanded = run(c, "marina", {
     type: "addPerson",
     name: "Test Producer",
     role: "producer",
@@ -84,7 +84,7 @@ test("collaborator exports omit everyone else’s fees, payments, and campaign t
   );
   assert.equal(
     Object.hasOwn(
-      exported.campaign.people.find((p) => p.id === "naya")!,
+      exported.campaign.people.find((p) => p.id === "marina")!,
       "sessionPaid",
     ),
     false,
@@ -95,7 +95,7 @@ test("collaborator exports omit everyone else’s fees, payments, and campaign t
   assert.throws(() => campaignExport(funded(), "stranger"));
 });
 test("client exports disclose the quote but not rates or incremental payout totals", () => {
-  const c = run(wrapped(), "naya", {
+  const c = run(wrapped(), "marina", {
     type: "release",
     personId: "rafa",
     milestone: "session",
@@ -117,14 +117,14 @@ test("client exports disclose the quote but not rates or incremental payout tota
   assert.deepEqual(visiblePayees(c, "clara"), []);
 });
 test("private payout activity is visible to the recipient and coordinator only", () => {
-  const c = run(wrapped(), "naya", {
+  const c = run(wrapped(), "marina", {
     type: "release",
     personId: "rafa",
     milestone: "session",
   });
   const eventId = c.activity[0].id;
   assert.equal(
-    visibleActivities(c, "naya").some((a) => a.id === eventId),
+    visibleActivities(c, "marina").some((a) => a.id === eventId),
     true,
   );
   assert.equal(
@@ -159,11 +159,11 @@ test("an AI request never silently becomes a likeness or training license", () =
   const c = seedCampaign();
   c.aiAllowed = true;
   assert.match(
-    agreement(c, c.people[0], "en", "naya"),
+    agreement(c, c.people[0], "en", "marina"),
     /No AI permission is granted by this draft/,
   );
   assert.match(
-    agreement(c, c.people[0], "pt", "naya"),
+    agreement(c, c.people[0], "pt", "marina"),
     /Esta minuta não concede permissão de IA/,
   );
   const sheet = callSheet(c, "pt");
@@ -196,7 +196,7 @@ test("funding requires every current approval, accepts client or coordinator, an
 });
 test("a changed usage scope invalidates every previous approval without mutating original data", () => {
   const before = aligned();
-  const c = run(before, "naya", {
+  const c = run(before, "marina", {
     type: "brief",
     input: { ...input(before), territory: "Worldwide" },
   });
@@ -215,7 +215,7 @@ test("schedule changes require coordinator, version the plan, and sort by local 
     }).error,
     "owner",
   );
-  const c = run(aligned(), "naya", {
+  const c = run(aligned(), "marina", {
     type: "editSchedule",
     itemId: "light",
     time: "06:00",
@@ -224,7 +224,7 @@ test("schedule changes require coordinator, version the plan, and sort by local 
   assert.equal(allApproved(c), false);
   assert.equal(c.schedule[0].id, "light");
   assert.equal(
-    transact(c, "naya", {
+    transact(c, "marina", {
       type: "editSchedule",
       itemId: "light",
       time: "26:00",
@@ -233,7 +233,7 @@ test("schedule changes require coordinator, version the plan, and sort by local 
   );
 });
 test("adding a role versions the budget and drafts new personal terms", () => {
-  const c = run(aligned(), "naya", {
+  const c = run(aligned(), "marina", {
     type: "addPerson",
     name: "Ana Silva",
     role: "photographer",
@@ -245,7 +245,7 @@ test("adding a role versions the budget and drafts new personal terms", () => {
   assert.equal(allApproved(c), false);
   assert.equal(c.people[4].approvedRevision, 0);
   assert.equal(
-    transact(c, "naya", {
+    transact(c, "marina", {
       type: "addPerson",
       name: "Invalid",
       role: "model",
@@ -257,14 +257,14 @@ test("adding a role versions the budget and drafts new personal terms", () => {
 test("funded or started scope cannot be silently edited or have its mode changed", () => {
   const c = funded();
   assert.equal(
-    transact(c, "naya", {
+    transact(c, "marina", {
       type: "brief",
       input: { ...input(c), mode: "unpaid" },
     }).error,
     "locked",
   );
   assert.equal(
-    transact(c, "naya", {
+    transact(c, "marina", {
       type: "addPerson",
       name: "Ana",
       role: "model",
@@ -273,7 +273,7 @@ test("funded or started scope cannot be silently edited or have its mode changed
     "locked",
   );
   assert.equal(
-    transact(c, "naya", {
+    transact(c, "marina", {
       type: "editSchedule",
       itemId: "light",
       time: "08:10",
@@ -287,7 +287,7 @@ test("attendance requires approvals and funding; coordinator cannot wrap absent 
     "approval",
   );
   assert.equal(
-    transact(funded(), "naya", { type: "completeSession" }).error,
+    transact(funded(), "marina", { type: "completeSession" }).error,
     "evidence",
   );
   assert.equal(
@@ -333,7 +333,7 @@ test("final payment requires participant handover and independent client approva
   );
   let c = run(wrapped(), "rafa", { type: "deliver" });
   assert.equal(
-    transact(c, "naya", { type: "approveDelivery", personId: "rafa" }).error,
+    transact(c, "marina", { type: "approveDelivery", personId: "rafa" }).error,
     "client",
   );
   assert.equal(releaseBlock(c, c.people[1], "delivery"), "evidence");
@@ -347,7 +347,7 @@ test("final payment requires participant handover and independent client approva
 });
 test("complete campaign releases exactly the service budget, never the platform fee", () => {
   let c = wrapped();
-  for (const id of ["naya", "rafa", "bia"]) {
+  for (const id of ["marina", "rafa", "bia"]) {
     c = run(c, id, { type: "deliver" });
     c = run(c, "clara", { type: "approveDelivery", personId: id });
     for (const milestone of ["session", "delivery"] as const)
@@ -362,7 +362,7 @@ test("unpaid work zeroes service fees, retains approvals, and needs no funding",
   assert.equal(campaignBudget(c), 0);
   assert.equal(platformFee(c), 0);
   for (const p of c.people) c = run(c, p.id, { type: "approve" });
-  c = run(c, "naya", { type: "checkIn" });
+  c = run(c, "marina", { type: "checkIn" });
   assert.equal(c.people[0].checkedIn, true);
   assert.equal(transact(c, "clara", { type: "fund" }).error, "mode");
 });
@@ -371,7 +371,7 @@ test("external paid work keeps fees while rejecting platform funding and release
   assert.equal(campaignBudget(c), 10000);
   assert.equal(platformFee(c), 0);
   for (const p of c.people) c = run(c, p.id, { type: "approve" });
-  c = run(c, "naya", { type: "checkIn" });
+  c = run(c, "marina", { type: "checkIn" });
   assert.equal(transact(c, "clara", { type: "fund" }).error, "mode");
   assert.equal(releaseBlock(c, c.people[0], "session"), "mode");
 });
@@ -379,7 +379,7 @@ test("unknown actors and missing milestones do not mutate campaign state", () =>
   const c = funded();
   assert.equal(transact(c, "stranger", { type: "approve" }).error, "invalid");
   assert.equal(
-    transact(c, "naya", { type: "schedule", itemId: "missing" }).error,
+    transact(c, "marina", { type: "schedule", itemId: "missing" }).error,
     "invalid",
   );
   assert.equal(c.activity.length, funded().activity.length);

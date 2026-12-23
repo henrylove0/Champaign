@@ -2,9 +2,9 @@
 
 **Every person, plan, and promise behind a creative campaign.**
 
-An independent, open-source campaign coordination prototype for Naya Lima. Built with React, TypeScript, and Vite, using the ivory, ink, geometric typography, and quiet editorial spacing of Naya's portfolio.
+An independent, open-source campaign coordination prototype. Built with React, TypeScript, and Vite, using the ivory, ink, geometric typography, and quiet editorial spacing.
 
-[Open Naya's private preview](https://naya-campaign.vercel.app/) · [Visibility policy](src/permissions.ts) · [Website integration](docs/INTEGRATION.md)
+[Open the private preview](https://champaign-six.vercel.app/) · [Visibility policy](src/permissions.ts) · [Website integration](docs/INTEGRATION.md)
 
 ![Champaign campaign workspace](docs/preview.jpg)
 
@@ -40,14 +40,14 @@ The gate controls shared preview entry. It does not authenticate individual camp
 - Illustrative 5% platform fee added once to the client bill, separate from participant service fees. Processing costs, taxes, insurance, expenses, and FX are not modeled.
 - Activity history, browser-local persistence, current-campaign JSON export scoped to the active role, reset, and printable agreement/call-sheet previews (browser Print → Save as PDF).
 
-The sample campaign uses a fictional brand and fictional collaborators alongside Naya. No relationship with a real client is implied. Coastal artwork is original SVG, not a photograph or synthetic likeness of Naya. Google Fonts is optional; local fallback fonts work if unavailable.
+The sample campaign uses a fictional brand and fictional people. No relationship with a real client is implied. Coastal artwork is original SVG, not a photograph or synthetic likeness of a person. Google Fonts is optional; local fallback fonts work if unavailable.
 
 ## Walk through the campaign
 
 1. Open **Agreements & rights**, or choose **Preview Bia's review** from the overview. Read Bia's draft and approve it in the demo.
-2. Use **Demo view** to switch back to Naya or to Clara (the client). On **Payments**, simulate client funding.
-3. Switch between Naya, Rafa, and Bia. Each person confirms their own arrival on **Plan & location**.
-4. As Naya, confirm the shoot is complete. Session installments become eligible for a simulated release by Naya or the client.
+2. Use **Demo view** to switch back to Marina (the coordinator) or to Clara (the client). On **Payments**, simulate client funding.
+3. Switch between Marina, Rafa, and Bia. Each person confirms their own arrival on **Plan & location**.
+4. As Marina, confirm the shoot is complete. Session installments become eligible for a simulated release by Marina or the client.
 5. Each crew member submits a handover from **People & roles**. Clara approves each handover, then remaining payments can be simulated.
 6. Before funding or check-in, edit the brief, change a call time, or add a collaborator. Observe that everyone needs to approve the new version. Once funded or started, changes are intentionally locked until a real amendment/refund process exists.
 7. Create an unpaid campaign or externally paid job to try free coordination without platform funding.
@@ -70,9 +70,9 @@ npm run build
 
 Thirty-two tests cover the preview gate plus approval invalidation, role restrictions, schedule revisions, funding and attendance prerequisites, duplicate releases, delivery/client approval, exact payout accounting, unpaid/external arrangements, private document access, payout activity, and export redaction. They validate the preview boundary and prototype policy, not real multi-user campaign isolation.
 
-## Connecting to Naya's website
+## Connecting to a portfolio website
 
-See [docs/INTEGRATION.md](docs/INTEGRATION.md). This repository remains independent from `naya-website`; the initial prototype does not change her live site or DNS.
+See [docs/INTEGRATION.md](docs/INTEGRATION.md). This repository remains independent from any portfolio website; the initial prototype does not change a live site or DNS.
 
 ## From prototype to service
 
@@ -82,4 +82,4 @@ No recurring or scheduled deployment workflows are configured. Existing Vercel p
 
 ## License
 
-MIT for the software and original SVG artwork. Open source applies to code, not private campaign information, personal identity, likeness rights, third-party photos, or trademarks. No Naya photography or private modeling contract is included.
+MIT for the software and original SVG artwork. Open source applies to code, not private campaign information, personal identity, likeness rights, third-party photos, or trademarks. No talent photography or private modeling contract is included.

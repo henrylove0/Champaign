@@ -698,7 +698,7 @@ export default function App() {
             champaign<span>✳</span>
           </button>
           <div className="workspace-label">
-            NAYA LIMA <span>STUDIO</span>
+            CREATIVE <span>STUDIO</span>
           </div>
           <label className="campaign-select-label">
             {t("CAMPAIGN", "CAMPANHA")}
@@ -768,9 +768,9 @@ export default function App() {
               className="sidebar-person"
               onClick={() => setModal({ type: "about" })}
             >
-              <span className="avatar sage small">NL</span>
+              <span className="avatar sage small">MR</span>
               <span>
-                Naya’s workspace
+                {t("Marina’s workspace", "Espaço de Marina")}
                 <small>
                   {t("About this prototype", "Sobre este protótipo")}
                 </small>
@@ -2247,8 +2247,8 @@ export default function App() {
             <div className="form privacy-copy">
               <p>
                 {t(
-                  "Coordination is shared. Commercial terms are private by default. Naya has coordinator access in this demo; job titles alone do not grant that access.",
-                  "A coordenação é compartilhada. Termos comerciais são privados por padrão. Naya tem acesso de coordenação nesta demo; o título da função não concede esse acesso.",
+                  "Coordination is shared. Commercial terms are private by default. Marina has coordinator access in this demo; job titles alone do not grant that access.",
+                  "A coordenação é compartilhada. Termos comerciais são privados por padrão. Marina tem acesso de coordenação nesta demo; o título da função não concede esse acesso.",
                 )}
               </p>
               <div className="privacy-matrix">

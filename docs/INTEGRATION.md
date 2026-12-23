@@ -1,19 +1,19 @@
-# Naya website integration
+# Portfolio website integration
 
 Champaign is a separate application and repository. Keep the portfolio and booking workspace independently deployable.
 
-Verified private preview: **https://naya-campaign.vercel.app/**. Repository: https://github.com/henrylove0/Champaign . The source is open; the hosted preview uses a shared server-side password gate. Commercial terms are fictional demonstration data, not live bookings.
+Verified private preview: **https://champaign-six.vercel.app/**. Repository: https://github.com/henrylove0/Champaign . The source is open; the hosted preview uses a shared server-side password gate. Commercial terms are fictional demonstration data, not live bookings.
 
 ## Recommended first connection
 
 1. Build this repository with `npm ci && npm run build`.
 2. Deploy this repository to its own Vercel project, including root `middleware.ts` and `server/preview-gate.ts`. Configure the server-only preview password hash and signing key before deployment. Deploying only `dist/` omits the password gate and must not be used for the private preview. No campaign database is needed for this demonstration.
-3. After verifying the deployment, connect `book.nayaralima.com` to that project if the domain owner chooses it. This is a proposed hostname, not a configured one.
-4. Add a **Plan a campaign / Planejar campanha** link from Naya's portfolio to the verified booking URL. No iframe is required. Hash navigation keeps this prototype portable across static hosts and subdirectories.
+3. After verifying the deployment, connect a booking subdomain of the portfolio's domain to that project if the domain owner chooses it. None is configured.
+4. Add a **Plan a campaign / Planejar campanha** link from the portfolio to the verified booking URL. No iframe is required. Hash navigation keeps this prototype portable across static hosts and subdirectories.
 
 The exact prototype link target can be the verified URL above and should be clearly labeled as a demo. This task does not mutate the portfolio's CMS manifest, authentication, R2 storage, deployment project, or DNS.
 
-The user clarified that `campaign.livewebsite.com` was a placeholder for a Naya-branded Vercel temporary address. Do not change `livewebsite.com` DNS. `naya-campaign.vercel.app` is registered as a production domain on the Champaign project so visitors reach the shared preview gate without needing a Vercel account. Naya's portfolio remains independently deployed. Keep Vercel Authentication on non-production and immutable deployment URLs.
+The user clarified that `campaign.livewebsite.com` was a placeholder for a temporary Vercel address. Do not change `livewebsite.com` DNS. The preview address is registered as a production domain on the Champaign project so visitors reach the shared preview gate without needing a Vercel account. The portfolio remains independently deployed. Keep Vercel Authentication on non-production and immutable deployment URLs.
 
 ## Embedding later
 
