@@ -113,9 +113,9 @@ export type Result = {
     | "locked";
 };
 
-export const STORAGE_KEY = "champaign.workspace.v1";
+export const STORAGE_KEY = "champaign.workspace.v2";
 export const feeRate = 0.05; // Illustrative platform fee, not provider pricing.
-export const ownerId = "naya";
+export const ownerId = "marina";
 export const roleLabel: Record<Role, { en: string; pt: string }> = {
   model: { en: "Model", pt: "Modelo" },
   client: { en: "Client", pt: "Cliente" },
@@ -187,10 +187,10 @@ export function releaseBlock(
 function seedPeople(): Person[] {
   return [
     {
-      id: "naya",
-      name: "Naya Lima",
+      id: "marina",
+      name: "Marina Reis",
       role: "model",
-      initials: "NL",
+      initials: "MR",
       color: "sage",
       fee: 5000,
       approvedRevision: 1,
@@ -262,7 +262,7 @@ export function seedCampaign(): Campaign {
         time: "06:30",
         title: "Crew arrival & welcome",
         titlePt: "Chegada e boas-vindas",
-        owner: "naya",
+        owner: "marina",
         done: false,
       },
       {
@@ -302,7 +302,7 @@ export function seedCampaign(): Campaign {
       {
         id: "seed1",
         at: "2026-10-25T01:00:00Z",
-        actor: "Naya Lima",
+        actor: "Marina Reis",
         en: "Created the campaign. Agreements and the call sheet were prepared automatically.",
         pt: "Criou a campanha. Acordos e ordem do dia foram preparados automaticamente.",
         kind: "campaign",
@@ -330,7 +330,7 @@ export const createWorkspace = (): Workspace => ({
   schema: 1,
   campaigns: [seedCampaign()],
   activeId: "mare-summer",
-  actorId: "naya",
+  actorId: "marina",
   language: "en",
 });
 
@@ -595,7 +595,7 @@ export function newCampaign(input: BriefInput): Campaign {
   c.activity.push({
     id: uid(),
     at: now(),
-    actor: "Naya Lima",
+    actor: "Marina Reis",
     en: "Created a campaign. Draft agreements, the call sheet, and payment milestones were prepared.",
     pt: "Criou uma campanha. Minutas, ordem do dia e parcelas foram preparados.",
     kind: "campaign",
